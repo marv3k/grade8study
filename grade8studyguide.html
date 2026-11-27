@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 Digital Literacy | Term 1 Study Hub</title>
+  <!-- Tailwind CSS via CDN for crisp, responsive styling with zero build steps -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and clean base rules */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 3D Flip Card Styling for Flashcards */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <!-- Laptop SVG Icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 20h20" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Grade 8 Digital Literacy</h1>
+          <p class="text-xs font-medium text-slate-500">End of Term 1 Study Hub</p>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200" aria-label="Study Hub Sections">
+        <button
+          id="tab-btn-guide"
+          onclick="switchTab('guide')"
+          class="tab-btn flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm"
+        >
+          1. Study Guide
+        </button>
+        <button
+          id="tab-btn-flashcards"
+          onclick="switchTab('flashcards')"
+          class="tab-btn flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
+        >
+          2. Flashcards
+        </button>
+        <button
+          id="tab-btn-quiz"
+          onclick="switchTab('quiz')"
+          class="tab-btn flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
+        >
+          3. Practice Test
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: STUDY GUIDE                                       -->
+    <!-- ========================================================= -->
+    <section id="view-guide" class="space-y-6">
+      <!-- Hero Banner & Progress Tracker -->
+      <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-sky-500 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wide uppercase">
+              Term 1 Exam Prep
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Everything You Need to Know</h2>
+            <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
+              Read through the three units below in plain, easy-to-remember language. Check off each topic as you master it, then test yourself with the Flashcards and Practice Test!
+            </p>
+          </div>
+
+          <!-- Mastery Checklist Progress Card -->
+          <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-4 sm:p-5 shrink-0 min-w-[220px]">
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-sky-100 mb-1">
+              <span>Study Checklist</span>
+              <span id="guide-progress-text">0 / 9 Done</span>
+            </div>
+            <div class="w-full bg-brand-900/40 h-2.5 rounded-full overflow-hidden mb-3">
+              <div id="guide-progress-bar" class="bg-amber-300 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button
+              onclick="resetChecklist()"
+              class="text-xs text-sky-100 hover:text-white underline font-medium"
+            >
+              Reset checklist
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Links -->
+      <div class="flex flex-wrap gap-2">
+        <a href="#unit-1" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-brand-500 hover:text-brand-700 transition">
+          Unit 1: Computers &amp; Apps
+        </a>
+        <a href="#unit-2" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-brand-500 hover:text-brand-700 transition">
+          Unit 2: Online Safety &amp; Health
+        </a>
+        <a href="#unit-3" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-brand-500 hover:text-brand-700 transition">
+          Unit 3: Organizing &amp; Backing Up Files
+        </a>
+      </div>
+
+      <!-- UNIT 1 -->
+      <article id="unit-1" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-sky-50/80 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Unit 1</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">How Computers &amp; Software Work</h3>
+          </div>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-800">
+            3 Topics
+          </span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- Topic 1.1 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">1.1 Hardware vs. Software (and Types of Apps)</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u1-t1" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 text-sm">
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                <p class="font-bold text-slate-900 mb-1">Hardware = Parts You Can Touch</p>
+                <p class="text-slate-600 leading-relaxed">
+                  The physical pieces of a computer system—like the keyboard, mouse, screen (monitor), processor brain (CPU), and hard drive.
+                </p>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                <p class="font-bold text-slate-900 mb-1">Software = Programs &amp; Instructions</p>
+                <p class="text-slate-600 leading-relaxed">
+                  The invisible code and apps that tell the hardware what to do. Without software, a computer is just a blank box.
+                </p>
+              </div>
+            </div>
+
+            <div class="text-sm text-slate-700 space-y-1.5 pt-1">
+              <p><strong class="text-slate-900">• System Software (The Boss):</strong> The main operating system that runs the whole device and manages hardware—like <em>Windows 11, macOS, Android,</em> or <em>iOS</em>.</p>
+              <p><strong class="text-slate-900">• Application Software (The Helpers):</strong> Apps built to help you do specific jobs—like typing an essay (<em>MS Word</em>), editing photos, or browsing the web.</p>
+            </div>
+
+            <!-- Comparison Table: Ways We Get Apps -->
+            <div class="overflow-x-auto pt-2">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse rounded-xl overflow-hidden border border-slate-200">
+                <thead class="bg-slate-100 text-slate-800 font-bold">
+                  <tr>
+                    <th class="p-3 border-b border-slate-200">App Type</th>
+                    <th class="p-3 border-b border-slate-200">How It Works</th>
+                    <th class="p-3 border-b border-slate-200">Example</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-600">
+                  <tr>
+                    <td class="p-3 font-semibold text-slate-900">Desktop App</td>
+                    <td class="p-3">Installed directly onto one computer's hard drive. Works even without internet.</td>
+                    <td class="p-3">Microsoft Word, Adobe Photoshop</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-slate-900">Mobile App</td>
+                    <td class="p-3">Lightweight app made for touchscreens on smartphones and tablets.</td>
+                    <td class="p-3">WhatsApp, Instagram, CapCut</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-slate-900">Cloud App (SaaS)</td>
+                    <td class="p-3">Runs inside a web browser over the internet—no downloading needed!</td>
+                    <td class="p-3">Google Docs, Canva, YouTube</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Topic 1.2 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">1.2 Picking the Right Tool (The 6 Smart Checks)</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u1-t2" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+            <p class="text-sm text-slate-600">
+              Before choosing an app or program for a job, smart users check these <strong>6 things</strong>:
+            </p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+                <p class="font-bold text-brand-900">1. Appropriateness</p>
+                <p class="text-slate-600 text-xs mt-0.5">Does this tool actually fit the job and the person using it?</p>
+              </div>
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+                <p class="font-bold text-brand-900">2. Currency</p>
+                <p class="text-slate-600 text-xs mt-0.5">Is the software up to date and still supported by its makers?</p>
+              </div>
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+                <p class="font-bold text-brand-900">3. Credibility</p>
+                <p class="text-slate-600 text-xs mt-0.5">Is the company trustworthy and safe from viruses or scams?</p>
+              </div>
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+                <p class="font-bold text-brand-900">4. Speed</p>
+                <p class="text-slate-600 text-xs mt-0.5">Does the app load and finish tasks quickly without freezing?</p>
+              </div>
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+                <p class="font-bold text-brand-900">5. Capacity</p>
+                <p class="text-slate-600 text-xs mt-0.5">Can it handle big files, lots of data, or many users at once?</p>
+              </div>
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+                <p class="font-bold text-brand-900">6. Cost-Effectiveness</p>
+                <p class="text-slate-600 text-xs mt-0.5">Are the features worth the price (free vs. paid subscription)?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic 1.3 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">1.3 How Technology Changed Our World</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u1-t3" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+            <p class="text-sm text-slate-600">
+              Technology moved from giant room-sized computers and paper mail to instant smartphones, social media, and cloud tools. This brings both <strong>good</strong> and <strong>bad</strong> changes:
+            </p>
+            <div class="grid md:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900">School &amp; Learning</p>
+                <p class="text-emerald-700"><strong>+ Good:</strong> Fast research, online classes, interactive learning.</p>
+                <p class="text-rose-700"><strong>- Challenge:</strong> Distractions, fake info, not every student has a device.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900">Jobs &amp; Money</p>
+                <p class="text-emerald-700"><strong>+ Good:</strong> Online shopping, working from home, faster business.</p>
+                <p class="text-rose-700"><strong>- Challenge:</strong> Machines replacing some workers, high cost of upgrades.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900">Social Life</p>
+                <p class="text-emerald-700"><strong>+ Good:</strong> Staying in touch with family and friends anywhere.</p>
+                <p class="text-rose-700"><strong>- Challenge:</strong> Less face-to-face talking, cyberbullying, privacy worries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNIT 2 -->
+      <article id="unit-2" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-amber-50/80 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Unit 2</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Staying Safe &amp; Doing the Right Thing Online</h3>
+          </div>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+            3 Topics
+          </span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- Topic 2.1 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">2.1 Respecting Other People's Work</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u2-t1" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+            <div class="space-y-2 text-sm text-slate-700">
+              <p><strong class="text-slate-900">• Plagiarism:</strong> Copying someone else's writing, project, or ideas and pretending you wrote it yourself without giving credit.</p>
+              <p><strong class="text-slate-900">• Copyright:</strong> The legal protection that gives creators (musicians, artists, writers) control over who can copy or share their work.</p>
+              <p><strong class="text-slate-900">• Software Piracy:</strong> Illegally downloading, copying, sharing, or selling paid apps and video games without buying a license.</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs sm:text-sm text-amber-900">
+              <strong>How to stay ethical:</strong> Always name your sources, use free-to-use images (like Creative Commons), and buy official software!
+            </div>
+          </div>
+
+          <!-- Topic 2.2 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">2.2 Online Scams, Cyberbullying &amp; Footprints</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u2-t2" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">Phishing (Fake Bait Messages)</p>
+                <p class="text-slate-600 text-xs mt-1">Fake emails or texts that pretend to be a bank, school, or game company to trick you into clicking a link and typing your password.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">Identity Theft</p>
+                <p class="text-slate-600 text-xs mt-1">When a criminal steals your personal details (full name, ID, passwords) to pretend to be you online.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">Cyberbullying &amp; Netiquette</p>
+                <p class="text-slate-600 text-xs mt-1"><strong>Cyberbullying</strong> is using phones or social media to threaten or embarrass someone. <strong>Netiquette</strong> means using polite manners online.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">Multi-Factor Authentication (MFA)</p>
+                <p class="text-slate-600 text-xs mt-1">Using <strong>two locks</strong> to log in—like your password <em>plus</em> a 6-digit code sent to your phone. Even if someone guesses your password, they still can't get in!</p>
+              </div>
+            </div>
+
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 space-y-1">
+              <p class="font-bold text-brand-900">Your Digital Footprint (The Trail You Leave Behind):</p>
+              <p>• <strong>Active Footprint:</strong> Things you share <em>on purpose</em> (photos, comments, posts).</p>
+              <p>• <strong>Passive Footprint:</strong> Data websites collect <em>automatically</em> without you clicking post (your location, IP address, and search history).</p>
+            </div>
+          </div>
+
+          <!-- Topic 2.3 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">2.3 Taking Care of Your Body (Digital Health)</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u2-t3" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <p class="font-bold text-emerald-950">Digital Eye Strain</p>
+                <p class="text-slate-700 mt-1">Tired, dry eyes from staring at screens. Use the <strong>20-20-20 Rule</strong>: every <strong>20 minutes</strong>, look <strong>20 feet</strong> away for <strong>20 seconds</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <p class="font-bold text-emerald-950">Carpal Tunnel (Wrist Pain)</p>
+                <p class="text-slate-700 mt-1">Pain in your wrist and fingers from bad typing habits. Keep wrists straight and take breaks from typing/gaming.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <p class="font-bold text-emerald-950">Good Sitting Posture</p>
+                <p class="text-slate-700 mt-1">Sit up straight with feet flat on the floor, screen at eye level, and elbows bent at a comfortable 90-degree angle.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNIT 3 -->
+      <article id="unit-3" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-50/80 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Unit 3</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Organizing &amp; Backing Up Your Files</h3>
+          </div>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+            3 Topics
+          </span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- Topic 3.1 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">3.1 Smart File Names, Folders &amp; File Endings</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u3-t1" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+            <p class="text-sm text-slate-600">
+              Never leave files named <code class="bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded font-mono text-xs">Untitled1.docx</code>! Use a clear naming formula so you can find any assignment in seconds:
+            </p>
+            <div class="bg-slate-900 text-sky-300 font-mono text-xs sm:text-sm p-3.5 rounded-xl overflow-x-auto">
+              Subject_Topic_YourName_Date &nbsp;&rarr;&nbsp; <span class="text-emerald-300">DigitalTech_SafetyNotes_MayaLee_20261120.pdf</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="font-mono font-bold text-brand-700">.docx</span>
+                <p class="text-slate-600 mt-0.5">Editable Word document</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="font-mono font-bold text-rose-600">.pdf</span>
+                <p class="text-slate-600 mt-0.5">Locked document for easy reading</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="font-mono font-bold text-amber-600">.png / .jpg</span>
+                <p class="text-slate-600 mt-0.5">Picture / image files</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="font-mono font-bold text-emerald-600">.mp4</span>
+                <p class="text-slate-600 mt-0.5">Video file</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic 3.2 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">3.2 Cloud Storage &amp; Sharing Permissions</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u3-t2" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+            <p class="text-sm text-slate-600">
+              Saving files in <strong>Cloud Storage</strong> (like Google Drive or OneDrive) lets you open your homework from any computer or phone. When sharing a link, pick the right permission level:
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">1. Viewer</p>
+                <p class="text-slate-600 mt-1">Can <strong>only read</strong> or download the file. Cannot change anything.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">2. Commenter</p>
+                <p class="text-slate-600 mt-1">Can read and leave <strong>notes/suggestions</strong>, but cannot rewrite the file.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">3. Editor</p>
+                <p class="text-slate-600 mt-1">Full control—can <strong>change, type, or delete</strong> anything. Only share with trusted teammates!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic 3.3 -->
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">3.3 Never Lose Your Work: The 3-2-1 Backup Rule</h4>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 transition">
+                <input type="checkbox" data-topic="u3-t3" onchange="toggleTopicCheck(this)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-xs font-semibold text-slate-700">Got it!</span>
+              </label>
+            </div>
+            <p class="text-sm text-slate-600">
+              Laptops crash and USB flash drives get lost! Follow the <strong>3-2-1 Backup Rule</strong> to keep important projects safe:
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 text-center">
+              <div class="p-4 rounded-xl bg-brand-50 border border-brand-200">
+                <div class="text-2xl font-extrabold text-brand-700">3</div>
+                <p class="font-bold text-slate-900 text-sm mt-1">Total Copies</p>
+                <p class="text-xs text-slate-600 mt-0.5">Your main file plus 2 extra backup copies.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-50 border border-brand-200">
+                <div class="text-2xl font-extrabold text-brand-700">2</div>
+                <p class="font-bold text-slate-900 text-sm mt-1">Different Devices</p>
+                <p class="text-xs text-slate-600 mt-0.5">Stored on 2 different types of storage (e.g., laptop + USB flash drive).</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-50 border border-brand-200">
+                <div class="text-2xl font-extrabold text-brand-700">1</div>
+                <p class="font-bold text-slate-900 text-sm mt-1">Copy in the Cloud</p>
+                <p class="text-xs text-slate-600 mt-0.5">Saved online (Google Drive / OneDrive) away from your house.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Call-to-Action Footer inside Study Guide -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div>
+          <h4 class="font-bold text-slate-900 text-base">Finished reading the study guide?</h4>
+          <p class="text-sm text-slate-600">Practice flipping through key words or take the 15-question practice test!</p>
+        </div>
+        <div class="flex gap-3 w-full sm:w-auto">
+          <button
+            onclick="switchTab('flashcards')"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition"
+          >
+            Go to Flashcards
+          </button>
+          <button
+            onclick="switchTab('quiz')"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition"
+          >
+            Take Practice Test
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: KEY TERMS FLASHCARDS                              -->
+    <!-- ========================================================= -->
+    <section id="view-flashcards" class="hidden space-y-6">
+      <!-- Header & Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Key Terms Flashcards</h2>
+            <p class="text-sm text-slate-600">Click any card (or press <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border border-slate-300 rounded">Space</kbd>) to flip between the term and its plain-English meaning.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span id="fc-learned-counter" class="text-xs sm:text-sm font-bold text-emerald-900">0 of 21 Learned</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2 pt-1" id="fc-filters">
+          <button onclick="filterFlashcards('all')" data-cat="all" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-600 text-white transition">
+            All Topics (21)
+          </button>
+          <button onclick="filterFlashcards('Unit 1')" data-cat="Unit 1" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Unit 1: Computers &amp; Apps
+          </button>
+          <button onclick="filterFlashcards('Unit 2')" data-cat="Unit 2" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Unit 2: Safety &amp; Health
+          </button>
+          <button onclick="filterFlashcards('Unit 3')" data-cat="Unit 3" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Unit 3: Files &amp; Backups
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Flashcard Stage -->
+      <div class="max-w-2xl mx-auto space-y-5">
+        <!-- Card Counter & Status -->
+        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-500 px-1">
+          <span id="fc-position">Card 1 of 21</span>
+          <span id="fc-category-badge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-brand-800 text-xs font-bold">Unit 1</span>
+        </div>
+
+        <!-- Flip Card Container -->
+        <div
+          onclick="flipCard()"
+          class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none group"
+          role="button"
+          tabindex="0"
+          aria-label="Flashcard - click to flip"
+        >
+          <div id="fc-inner" class="relative w-full h-full transform-style-3d">
+            <!-- FRONT OF CARD -->
+            <div class="absolute inset-0 backface-hidden bg-white border-2 border-slate-200 group-hover:border-brand-400 rounded-3xl shadow-md p-6 sm:p-10 flex flex-col items-center justify-between text-center transition-colors">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Term</span>
+              <h3 id="fc-term" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Hardware</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Tap card to see meaning
+              </span>
+            </div>
+
+            <!-- BACK OF CARD -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-brand-700 to-brand-900 text-white rounded-3xl shadow-md p-6 sm:p-10 flex flex-col items-center justify-between text-center">
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-200">Meaning</span>
+              <p id="fc-definition" class="text-base sm:text-xl font-medium leading-relaxed text-white">
+                The physical parts of a computer system that you can touch, such as the keyboard, monitor, mouse, and CPU.
+              </p>
+              <span class="text-xs font-semibold text-sky-200">Tap card to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Navigation & Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button
+              onclick="prevCard()"
+              class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-sm shadow-sm transition"
+            >
+              &larr; Previous
+            </button>
+            <button
+              onclick="nextCard()"
+              class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition"
+            >
+              Next &rarr;
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="fc-mark-btn"
+              onclick="toggleLearnedCard()"
+              class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 font-semibold text-sm shadow-sm transition"
+            >
+              Mark as Learned
+            </button>
+            <button
+              onclick="shuffleCards()"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition"
+              title="Shuffle deck"
+            >
+              Shuffle
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: PRACTICE TEST                                     -->
+    <!-- ========================================================= -->
+    <section id="view-quiz" class="hidden space-y-6">
+      <!-- Quiz Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wide mb-1">
+            Self-Check Exam
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">End of Term 1 Practice Test</h2>
+          <p class="text-sm text-slate-600">15 multiple-choice questions covering everything from this term. Answer all questions and click <strong>Submit Test</strong> to see your score and explanations!</p>
+        </div>
+        <button
+          onclick="startNewQuiz(true)"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm shrink-0 transition"
+        >
+          Shuffle Questions
+        </button>
+      </div>
+
+      <!-- Score Summary Banner (Hidden until submitted) -->
+      <div id="quiz-results-panel" class="hidden bg-white rounded-2xl border-2 border-brand-500 p-6 shadow-md space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Your Practice Test Score</p>
+            <h3 id="quiz-score-headline" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">12 / 15 (80%)</h3>
+            <p id="quiz-score-message" class="text-sm text-slate-600 mt-1">Great job! Review the feedback below to aim for 100%.</p>
+          </div>
+          <button
+            onclick="startNewQuiz(true)"
+            class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition shrink-0"
+          >
+            Retake Quiz (Shuffled)
+          </button>
+        </div>
+
+        <!-- Topic Breakdown -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Score Breakdown by Unit</h4>
+          <div id="quiz-unit-breakdown" class="grid sm:grid-cols-3 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quiz-questions-container" class="space-y-4">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Submit Quiz Bar -->
+      <div id="quiz-submit-bar" class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <p id="quiz-answered-status" class="text-sm font-semibold text-slate-600">0 of 15 questions answered</p>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <span id="quiz-warning" class="hidden text-xs font-bold text-rose-600">Please answer all questions first!</span>
+          <button
+            onclick="gradeQuiz()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition"
+          >
+            Submit Test &amp; Check Answers
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">Grade 8 Digital Technologies &bull; Term 1 Exam Review</p>
+      <p>Study smart, stay safe online, and back up your files!</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC (VANILLA JS - ZERO DEPENDENCIES)        -->
+  <!-- ========================================================= -->
+  <script>
+    // -----------------------------------------------------------
+    // 1. TAB NAVIGATION
+    // -----------------------------------------------------------
+    function switchTab(tabName) {
+      const views = ['guide', 'flashcards', 'quiz'];
+      views.forEach((v) => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const btnEl = document.getElementById(`tab-btn-${v}`);
+        if (v === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.classList.add('bg-white', 'text-brand-700', 'shadow-sm');
+          btnEl.classList.remove('text-slate-600');
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.classList.remove('bg-white', 'text-brand-700', 'shadow-sm');
+          btnEl.classList.add('text-slate-600');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -----------------------------------------------------------
+    // 2. STUDY GUIDE CHECKLIST (PERSISTED IN LOCALSTORAGE)
+    // -----------------------------------------------------------
+    const CHECKLIST_STORAGE_KEY = 'g8_digitech_term1_checklist_v1';
+
+    function loadChecklist() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || '{}');
+        const checkboxes = document.querySelectorAll('input[type="checkbox"][data-topic]');
+        checkboxes.forEach((cb) => {
+          cb.checked = Boolean(saved[cb.dataset.topic]);
+        });
+        updateChecklistProgress();
+      } catch (e) {
+        console.warn('Could not load checklist state:', e);
+      }
+    }
+
+    function toggleTopicCheck(checkbox) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || '{}');
+        saved[checkbox.dataset.topic] = checkbox.checked;
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(saved));
+        updateChecklistProgress();
+      } catch (e) {
+        updateChecklistProgress();
+      }
+    }
+
+    function updateChecklistProgress() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-topic]');
+      const total = checkboxes.length;
+      let checkedCount = 0;
+      checkboxes.forEach((cb) => {
+        if (cb.checked) checkedCount++;
+      });
+      const percent = Math.round((checkedCount / total) * 100);
+      document.getElementById('guide-progress-text').textContent = `${checkedCount} / ${total} Done`;
+      document.getElementById('guide-progress-bar').style.width = `${percent}%`;
+    }
+
+    function resetChecklist() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-topic]');
+      checkboxes.forEach((cb) => (cb.checked = false));
+      try {
+        localStorage.removeItem(CHECKLIST_STORAGE_KEY);
+      } catch (e) {}
+      updateChecklistProgress();
+    }
+
+    // -----------------------------------------------------------
+    // 3. FLASHCARDS DATA & INTERACTIVITY
+    // -----------------------------------------------------------
+    const ALL_FLASHCARDS = [
+      // Unit 1
+      { id: 1, category: 'Unit 1', term: 'Hardware', definition: 'The physical parts of a computer that you can touch—like the keyboard, mouse, monitor, and processor (CPU).' },
+      { id: 2, category: 'Unit 1', term: 'Software', definition: 'The programs, apps, and instructions that tell computer hardware what to do.' },
+      { id: 3, category: 'Unit 1', term: 'System Software', definition: 'The main operating system that runs the whole computer and manages hardware (like Windows 11, macOS, or Android).' },
+      { id: 4, category: 'Unit 1', term: 'Application Software', definition: 'Apps designed to help users do specific tasks like writing essays, drawing, or browsing the web.' },
+      { id: 5, category: 'Unit 1', term: 'Cloud App (SaaS)', definition: 'Software hosted online that you use inside a web browser without installing it on your computer (like Google Docs).' },
+      { id: 6, category: 'Unit 1', term: 'Desktop App', definition: 'A program installed directly onto one computer’s hard drive that works even when you are offline.' },
+      { id: 7, category: 'Unit 1', term: 'Currency (Tool Check)', definition: 'Checking if an app is up to date and still maintained by its developers.' },
+      { id: 8, category: 'Unit 1', term: 'Capacity (Tool Check)', definition: 'Checking if software can handle large file sizes, heavy data, or many users at once.' },
+      // Unit 2
+      { id: 9, category: 'Unit 2', term: 'Plagiarism', definition: 'Copying someone else’s writing or ideas and claiming them as your own without giving credit.' },
+      { id: 10, category: 'Unit 2', term: 'Copyright', definition: 'The legal rule that protects creators’ music, art, books, and videos from being copied without permission.' },
+      { id: 11, category: 'Unit 2', term: 'Software Piracy', definition: 'Illegally copying, downloading, sharing, or selling paid software without a license.' },
+      { id: 12, category: 'Unit 2', term: 'Phishing', definition: 'Fake emails or text messages that try to trick you into clicking a link and giving away passwords or personal details.' },
+      { id: 13, category: 'Unit 2', term: 'Identity Theft', definition: 'Stealing someone’s private details (like their name, ID, or login) to pretend to be them online.' },
+      { id: 14, category: 'Unit 2', term: 'Netiquette', definition: 'Using polite, respectful manners when communicating with others online.' },
+      { id: 15, category: 'Unit 2', term: 'Active Digital Footprint', definition: 'The trail of online data you create on purpose—like photos, comments, and posts you share.' },
+      { id: 16, category: 'Unit 2', term: 'Passive Digital Footprint', definition: 'Data websites collect about you automatically without you clicking post—like your location, IP address, and search history.' },
+      { id: 17, category: 'Unit 2', term: 'Multi-Factor Authentication (MFA)', definition: 'Using two locks to sign in—such as your password plus a 6-digit code sent to your phone.' },
+      { id: 18, category: 'Unit 2', term: 'The 20-20-20 Rule', definition: 'To prevent digital eye strain: every 20 minutes, look at something 20 feet away for 20 seconds.' },
+      // Unit 3
+      { id: 19, category: 'Unit 3', term: 'Smart File Naming', definition: 'Naming files clearly (like Subject_Topic_Name_Date) instead of Untitled1 so you never lose your work.' },
+      { id: 20, category: 'Unit 3', term: 'Viewer vs. Editor Permission', definition: 'A Viewer can only read a shared cloud file, while an Editor can type, change, or delete things inside it.' },
+      { id: 21, category: 'Unit 3', term: 'The 3-2-1 Backup Rule', definition: 'Keep 3 copies of important files, on 2 different storage devices, with 1 copy saved off-site in the cloud.' },
+    ];
+
+    let activeDeck = [...ALL_FLASHCARDS];
+    let currentCardIndex = 0;
+    let isFlipped = false;
+    let learnedIds = new Set();
+
+    try {
+      const savedLearned = JSON.parse(localStorage.getItem('g8_digitech_learned_cards_v1') || '[]');
+      learnedIds = new Set(savedLearned);
+    } catch (e) {}
+
+    function renderFlashcard() {
+      const card = activeDeck[currentCardIndex];
+      if (!card) return;
+
+      // Reset flip state smoothly
+      isFlipped = false;
+      document.getElementById('fc-inner').classList.remove('rotate-y-180');
+
+      document.getElementById('fc-term').textContent = card.term;
+      document.getElementById('fc-definition').textContent = card.definition;
+      document.getElementById('fc-category-badge').textContent = card.category;
+      document.getElementById('fc-position').textContent = `Card ${currentCardIndex + 1} of ${activeDeck.length}`;
+
+      // Update Learned Button & Counter
+      const markBtn = document.getElementById('fc-mark-btn');
+      if (learnedIds.has(card.id)) {
+        markBtn.textContent = '✓ Learned';
+        markBtn.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-800');
+        markBtn.classList.remove('bg-white', 'border-slate-200', 'text-slate-700');
+      } else {
+        markBtn.textContent = 'Mark as Learned';
+        markBtn.classList.remove('bg-emerald-50', 'border-emerald-400', 'text-emerald-800');
+        markBtn.classList.add('bg-white', 'border-slate-200', 'text-slate-700');
+      }
+
+      document.getElementById('fc-learned-counter').textContent = `${learnedIds.size} of ${ALL_FLASHCARDS.length} Learned`;
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      const inner = document.getElementById('fc-inner');
+      if (isFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function nextCard() {
+      currentCardIndex = (currentCardIndex + 1) % activeDeck.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      currentCardIndex = (currentCardIndex - 1 + activeDeck.length) % activeDeck.length;
+      renderFlashcard();
+    }
+
+    function toggleLearnedCard() {
+      const card = activeDeck[currentCardIndex];
+      if (!card) return;
+      if (learnedIds.has(card.id)) {
+        learnedIds.delete(card.id);
+      } else {
+        learnedIds.add(card.id);
+      }
+      try {
+        localStorage.setItem('g8_digitech_learned_cards_v1', JSON.stringify([...learnedIds]));
+      } catch (e) {}
+      renderFlashcard();
+    }
+
+    function shuffleCards() {
+      for (let i = activeDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeDeck[i], activeDeck[j]] = [activeDeck[j], activeDeck[i]];
+      }
+      currentCardIndex = 0;
+      renderFlashcard();
+    }
+
+    function filterFlashcards(category) {
+      document.querySelectorAll('.fc-filter-btn').forEach((btn) => {
+        if (btn.dataset.cat === category) {
+          btn.classList.add('bg-brand-600', 'text-white');
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-brand-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-700');
+        }
+      });
+
+      if (category === 'all') {
+        activeDeck = [...ALL_FLASHCARDS];
+      } else {
+        activeDeck = ALL_FLASHCARDS.filter((c) => c.category === category);
+      }
+      currentCardIndex = 0;
+      renderFlashcard();
+    }
+
+    // Keyboard shortcuts when on Flashcards tab
+    document.addEventListener('keydown', (e) => {
+      const fcView = document.getElementById('view-flashcards');
+      if (fcView.classList.contains('hidden')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // -----------------------------------------------------------
+    // 4. PRACTICE TEST QUESTIONS & GRADING
+    // -----------------------------------------------------------
+    const QUIZ_BANK = [
+      {
+        id: 'q1',
+        unit: 'Unit 1',
+        question: 'Which of the following is an example of computer HARDWARE?',
+        options: [
+          'Microsoft Word',
+          'A computer keyboard and monitor',
+          'Google Chrome web browser',
+          'Windows 11 operating system'
+        ],
+        correctIndex: 1,
+        explanation: 'Hardware means the physical parts of a computer that you can actually touch, like a keyboard, mouse, or monitor.'
+      },
+      {
+        id: 'q2',
+        unit: 'Unit 1',
+        question: 'You open Google Docs in your web browser and type an essay without downloading or installing any program first. What type of software is this?',
+        options: [
+          'System Software',
+          'A Desktop Application',
+          'A Cloud App (Software as a Service / SaaS)',
+          'Computer Hardware'
+        ],
+        correctIndex: 2,
+        explanation: 'Cloud Apps (SaaS) run over the internet inside a web browser without needing to be installed on your computer.'
+      },
+      {
+        id: 'q3',
+        unit: 'Unit 1',
+        question: 'What is the main job of System Software (like Windows, macOS, or Android)?',
+        options: [
+          'To run the whole device and manage its hardware and other apps',
+          'To edit photos and videos for social media',
+          'To block spam emails automatically',
+          'To name your school folders'
+        ],
+        correctIndex: 0,
+        explanation: 'System software is the "boss" operating system that manages the computer’s hardware and lets application software run.'
+      },
+      {
+        id: 'q4',
+        unit: 'Unit 1',
+        question: 'A video editor needs software that can handle huge 4K video files without crashing. Which of the "6 Smart Checks" is most important here?',
+        options: [
+          'Cost-effectiveness',
+          'Capacity',
+          'Netiquette',
+          'Plagiarism'
+        ],
+        correctIndex: 1,
+        explanation: 'Capacity checks whether software can handle large file sizes, heavy workloads, or many users at once.'
+      },
+      {
+        id: 'q5',
+        unit: 'Unit 1',
+        question: 'Which of these is a POSITIVE effect of digital technology on education?',
+        options: [
+          'Students getting distracted by games during class',
+          'Instant access to online research and interactive learning tools',
+          'Not every family being able to afford a laptop',
+          'Finding fake news on unverified websites'
+        ],
+        correctIndex: 1,
+        explanation: 'Fast access to information and interactive e-learning tools make studying easier and more flexible.'
+      },
+      {
+        id: 'q6',
+        unit: 'Unit 2',
+        question: 'Jordan copies two paragraphs from an online article into his science project and pretends he wrote them himself. What is this called?',
+        options: [
+          'Phishing',
+          'Plagiarism',
+          'Multi-Factor Authentication',
+          'Data Backup'
+        ],
+        correctIndex: 1,
+        explanation: 'Plagiarism is taking someone else’s words or ideas and claiming them as your own without giving credit.'
+      },
+      {
+        id: 'q7',
+        unit: 'Unit 2',
+        question: 'Tasha buys one copy of a paid video game, makes 10 copies on USB flash drives, and sells them to classmates. What violation is this?',
+        options: [
+          'Software Piracy',
+          'Identity Theft',
+          'Digital Eye Strain',
+          'Cloud Sharing'
+        ],
+        correctIndex: 0,
+        explanation: 'Software piracy is the illegal copying, sharing, or selling of paid software without permission.'
+      },
+      {
+        id: 'q8',
+        unit: 'Unit 2',
+        question: 'You receive an urgent message saying: "Your school account will be deleted in 1 hour! Click here and type your password now." What kind of scam is this?',
+        options: [
+          'Netiquette',
+          'Phishing',
+          'The 3-2-1 Backup Rule',
+          'Carpal Tunnel Syndrome'
+        ],
+        correctIndex: 1,
+        explanation: 'Phishing uses fake, urgent messages to trick people into clicking dangerous links and giving away their passwords.'
+      },
+      {
+        id: 'q9',
+        unit: 'Unit 2',
+        question: 'Why is turning on Multi-Factor Authentication (MFA) one of the smartest ways to protect your accounts?',
+        options: [
+          'It makes your internet speed twice as fast',
+          'Even if a hacker steals your password, they still need a second code (like a text message) to get in',
+          'It automatically deletes old school files',
+          'It stops your eyes from getting tired'
+        ],
+        correctIndex: 1,
+        explanation: 'MFA adds a second lock (such as a code sent to your phone) so a stolen password alone is not enough to break into your account.'
+      },
+      {
+        id: 'q10',
+        unit: 'Unit 2',
+        question: 'Which of the following is an example of a PASSIVE digital footprint?',
+        options: [
+          'A photo you upload to your social media page',
+          'A comment you type under a YouTube video',
+          'Your location and IP address recorded automatically by a website you visit',
+          'An email you send to your teacher'
+        ],
+        correctIndex: 2,
+        explanation: 'Passive footprints are collected behind the scenes automatically, whereas active footprints are things you post on purpose.'
+      },
+      {
+        id: 'q11',
+        unit: 'Unit 2',
+        question: 'According to the 20-20-20 Rule for healthy eyes, what should you do every 20 minutes when using a screen?',
+        options: [
+          'Turn up your screen brightness for 20 seconds',
+          'Look at something 20 feet away for at least 20 seconds',
+          'Close your laptop for 20 hours',
+          'Type 20 words as fast as possible'
+        ],
+        correctIndex: 1,
+        explanation: 'Looking 20 feet away for 20 seconds every 20 minutes relaxes your eye muscles and prevents digital eye strain.'
+      },
+      {
+        id: 'q12',
+        unit: 'Unit 3',
+        question: 'Which file name follows the best, most organized naming rule for a Grade 8 assignment?',
+        options: [
+          'Untitled(4).docx',
+          'homework_final_NEW2.docx',
+          'DigitalTech_SafetyGuide_AlexBrown_20261126.docx',
+          'asdfghjkl.docx'
+        ],
+        correctIndex: 2,
+        explanation: 'Using Subject_Topic_Name_Date makes it easy to identify what the file is, who made it, and when it was saved.'
+      },
+      {
+        id: 'q13',
+        unit: 'Unit 3',
+        question: 'You want your teacher to read your Google Doc and leave helpful notes, WITHOUT accidentally erasing your paragraphs. Which sharing permission should you pick?',
+        options: [
+          'Editor',
+          'Commenter',
+          'Public Owner',
+          'Pirate'
+        ],
+        correctIndex: 1,
+        explanation: 'Commenter lets someone read and leave feedback notes without changing or deleting your actual text.'
+      },
+      {
+        id: 'q14',
+        unit: 'Unit 3',
+        question: 'What does the "1" stand for in the 3-2-1 Backup Rule?',
+        options: [
+          'Only save 1 copy of your homework',
+          'Keep at least 1 copy saved off-site in the Cloud (like Google Drive or OneDrive)',
+          'Use 1 password for every website',
+          'Wait 1 month before backing up your files'
+        ],
+        correctIndex: 1,
+        explanation: 'The 3-2-1 Rule means 3 total copies, on 2 different storage devices, with 1 copy stored off-site in the cloud.'
+      },
+      {
+        id: 'q15',
+        unit: 'Unit 3',
+        question: 'Which file ending (extension) shows that a file is a locked document designed to look the same on any device when read or printed?',
+        options: [
+          '.mp4',
+          '.png',
+          '.pdf',
+          '.mp3'
+        ],
+        correctIndex: 2,
+        explanation: '.pdf stands for Portable Document Format—great for sharing finished documents that stay formatted properly on any screen.'
+      }
+    ];
+
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isQuizSubmitted = false;
+
+    function startNewQuiz(shouldShuffle = false) {
+      currentQuestions = QUIZ_BANK.map((q) => ({ ...q }));
+      if (shouldShuffle) {
+        for (let i = currentQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
+        }
+      }
+      userAnswers = {};
+      isQuizSubmitted = false;
+
+      document.getElementById('quiz-results-panel').classList.add('hidden');
+      document.getElementById('quiz-submit-bar').classList.remove('hidden');
+      document.getElementById('quiz-warning').classList.add('hidden');
+
+      renderQuizQuestions();
+      updateAnsweredStatus();
+    }
+
+    function renderQuizQuestions() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = '';
+
+      currentQuestions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.id = `q-card-${q.id}`;
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 transition-colors';
+
+        const optionsHtml = q.options
+          .map((optText, optIdx) => {
+            const isSelected = userAnswers[q.id] === optIdx;
+            return `
+              <label
+                id="opt-label-${q.id}-${optIdx}"
+                class="flex items-start gap-3 p-3.5 rounded-xl border ${
+                  isSelected ? 'border-brand-500 bg-sky-50/70' : 'border-slate-200 hover:bg-slate-50'
+                } cursor-pointer transition text-sm"
+              >
+                <input
+                  type="radio"
+                  name="question-${q.id}"
+                  value="${optIdx}"
+                  ${isSelected ? 'checked' : ''}
+                  onchange="selectAnswer('${q.id}', ${optIdx})"
+                  class="mt-0.5 w-4 h-4 text-brand-600 focus:ring-brand-500"
+                />
+                <span class="text-slate-800 font-medium leading-snug">${optText}</span>
+              </label>
+            `;
+          })
+          .join('');
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700">Question ${idx + 1} of ${currentQuestions.length}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">${q.unit}</span>
+          </div>
+          <p class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${q.question}</p>
+          <div class="space-y-2.5">${optionsHtml}</div>
+          <div id="feedback-${q.id}" class="hidden rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (isQuizSubmitted) return;
+      userAnswers[questionId] = optionIndex;
+      document.getElementById('quiz-warning').classList.add('hidden');
+
+      // Highlight selected option label
+      const q = currentQuestions.find((item) => item.id === questionId);
+      q.options.forEach((_, idx) => {
+        const lbl = document.getElementById(`opt-label-${questionId}-${idx}`);
+        if (idx === optionIndex) {
+          lbl.classList.add('border-brand-500', 'bg-sky-50/70');
+          lbl.classList.remove('border-slate-200');
+        } else {
+          lbl.classList.remove('border-brand-500', 'bg-sky-50/70');
+          lbl.classList.add('border-slate-200');
+        }
+      });
+
+      updateAnsweredStatus();
+    }
+
+    function updateAnsweredStatus() {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById('quiz-answered-status').textContent = `${answeredCount} of ${currentQuestions.length} questions answered`;
+    }
+
+    function gradeQuiz() {
+      if (Object.keys(userAnswers).length < currentQuestions.length) {
+        document.getElementById('quiz-warning').classList.remove('hidden');
+        // Scroll to first unanswered question
+        const firstUnanswered = currentQuestions.find((q) => userAnswers[q.id] === undefined);
+        if (firstUnanswered) {
+          document.getElementById(`q-card-${firstUnanswered.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      isQuizSubmitted = true;
+      let totalCorrect = 0;
+      const unitStats = {
+        'Unit 1': { correct: 0, total: 0, title: 'Computers & Apps' },
+        'Unit 2': { correct: 0, total: 0, title: 'Safety & Health' },
+        'Unit 3': { correct: 0, total: 0, title: 'Files & Backups' }
+      };
+
+      currentQuestions.forEach((q) => {
+        const chosen = userAnswers[q.id];
+        const isCorrect = chosen === q.correctIndex;
+        unitStats[q.unit].total++;
+        if (isCorrect) {
+          totalCorrect++;
+          unitStats[q.unit].correct++;
+        }
+
+        // Disable inputs and style labels
+        q.options.forEach((_, idx) => {
+          const input = document.querySelector(`input[name="question-${q.id}"][value="${idx}"]`);
+          const lbl = document.getElementById(`opt-label-${q.id}-${idx}`);
+          input.disabled = true;
+          lbl.classList.remove('cursor-pointer', 'hover:bg-slate-50', 'border-brand-500', 'bg-sky-50/70');
+
+          if (idx === q.correctIndex) {
+            lbl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+          } else if (idx === chosen && !isCorrect) {
+            lbl.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-950');
+          } else {
+            lbl.classList.add('border-slate-200', 'opacity-70');
+          }
+        });
+
+        // Show explanation box
+        const feedbackEl = document.getElementById(`feedback-${q.id}`);
+        feedbackEl.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackEl.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+          feedbackEl.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+        } else {
+          feedbackEl.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-900');
+          feedbackEl.innerHTML = `<strong>✗ Not quite.</strong> ${q.explanation}`;
+        }
+      });
+
+      // Populate Score Summary
+      const percentage = Math.round((totalCorrect / currentQuestions.length) * 100);
+      document.getElementById('quiz-score-headline').textContent = `${totalCorrect} / ${currentQuestions.length} (${percentage}%)`;
+
+      let message = 'Keep practicing! Review the Study Guide sections below and try again.';
+      if (percentage >= 90) {
+        message = 'Awesome work! You are super ready for next week’s exam!';
+      } else if (percentage >= 70) {
+        message = 'Great job! Check any missed questions below to sharpen your memory.';
+      }
+      document.getElementById('quiz-score-message').textContent = message;
+
+      // Render unit breakdown cards
+      const breakdownEl = document.getElementById('quiz-unit-breakdown');
+      breakdownEl.innerHTML = Object.entries(unitStats)
+        .map(([unitKey, data]) => {
+          const unitPct = Math.round((data.correct / data.total) * 100);
+          const badgeColor = unitPct >= 80 ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-amber-800 bg-amber-50 border-amber-200';
+          return `
+            <div class="p-3.5 rounded-xl border ${badgeColor}">
+              <div class="flex items-center justify-between font-bold text-xs uppercase">
+                <span>${unitKey}</span>
+                <span>${data.correct} / ${data.total}</span>
+              </div>
+              <p class="text-sm font-extrabold mt-1">${data.title}</p>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('quiz-results-panel').classList.remove('hidden');
+      document.getElementById('quiz-submit-bar').classList.add('hidden');
+      document.getElementById('quiz-results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // -----------------------------------------------------------
+    // INITIALIZE APP ON LOAD
+    // -----------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadChecklist();
+      renderFlashcard();
+      startNewQuiz(false);
+    });
+  </script>
+</body>
+</html>
